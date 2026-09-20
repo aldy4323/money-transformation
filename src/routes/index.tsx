@@ -178,12 +178,12 @@ function InterestForm() {
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const chart = String(data.get("chart") ?? "");
-    if (!name) next.name = "Masukkan nama panggilan Anda.";
-    else if (name.length > 60) next.name = "Nama maksimal 60 karakter.";
-    if (!email) next.email = "Masukkan email Anda.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) next.email = "Masukkan alamat email yang valid.";
-    if (!chart) next.chart = "Pilih status chart Anda.";
-    if (!consent) next.consent = "Persetujuan diperlukan untuk melanjutkan simulasi.";
+    if (!name) next["name"] = "Masukkan nama panggilan Anda.";
+    else if (name.length > 60) next["name"] = "Nama maksimal 60 karakter.";
+    if (!email) next["email"] = "Masukkan email Anda.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) next["email"] = "Masukkan alamat email yang valid.";
+    if (!chart) next["chart"] = "Pilih status chart Anda.";
+    if (!consent) next["consent"] = "Persetujuan diperlukan untuk melanjutkan simulasi.";
     setErrors(next);
     if (Object.keys(next).length === 0) {
       event.currentTarget.reset();
@@ -194,10 +194,10 @@ function InterestForm() {
   return <form className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8" onSubmit={submit} noValidate>
     <div className="mb-6 flex items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase text-primary">Form simulasi</p><h3 className="mt-1 text-2xl font-semibold">Nyatakan minat Anda</h3></div><span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">Data tidak dikirim</span></div>
     <div className="space-y-5">
-      <div><label htmlFor="name" className="mb-2 block text-sm font-semibold">Nama panggilan <span aria-hidden="true">*</span></label><Input id="name" name="name" maxLength={60} className="h-12 bg-background" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />{errors.name && <p id="name-error" className="mt-1.5 text-sm text-destructive">{errors.name}</p>}</div>
-      <div><label htmlFor="email" className="mb-2 block text-sm font-semibold">Email <span aria-hidden="true">*</span></label><Input id="email" name="email" type="email" maxLength={254} className="h-12 bg-background" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />{errors.email && <p id="email-error" className="mt-1.5 text-sm text-destructive">{errors.email}</p>}</div>
-      <div><label htmlFor="chart" className="mb-2 block text-sm font-semibold">Apakah Anda sudah memiliki empat chart? <span aria-hidden="true">*</span></label><select id="chart" name="chart" defaultValue="" className="h-12 w-full rounded-md border border-input bg-background px-3 text-base focus-visible:ring-2 focus-visible:ring-ring" aria-invalid={Boolean(errors.chart)} aria-describedby={errors.chart ? "chart-error" : undefined}><option value="" disabled>Pilih jawaban</option><option>Sudah lengkap</option><option>Sebagian</option><option>Belum</option></select>{errors.chart && <p id="chart-error" className="mt-1.5 text-sm text-destructive">{errors.chart}</p>}</div>
-      <div><div className="flex items-start gap-3"><Checkbox id="consent" checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-1 size-5" aria-invalid={Boolean(errors.consent)} /><label htmlFor="consent" className="text-sm leading-relaxed">Saya setuju untuk dihubungi terkait informasi pilot ketika pengumpulan data nyata telah diaktifkan.</label></div>{errors.consent && <p className="mt-1.5 text-sm text-destructive">{errors.consent}</p>}</div>
+      <div><label htmlFor="name" className="mb-2 block text-sm font-semibold">Nama panggilan <span aria-hidden="true">*</span></label><Input id="name" name="name" maxLength={60} className="h-12 bg-background" aria-invalid={Boolean(errors["name"])} aria-describedby={errors["name"] ? "name-error" : undefined} />{errors["name"] && <p id="name-error" className="mt-1.5 text-sm text-destructive">{errors["name"]}</p>}</div>
+      <div><label htmlFor="email" className="mb-2 block text-sm font-semibold">Email <span aria-hidden="true">*</span></label><Input id="email" name="email" type="email" maxLength={254} className="h-12 bg-background" aria-invalid={Boolean(errors["email"])} aria-describedby={errors["email"] ? "email-error" : undefined} />{errors["email"] && <p id="email-error" className="mt-1.5 text-sm text-destructive">{errors["email"]}</p>}</div>
+      <div><label htmlFor="chart" className="mb-2 block text-sm font-semibold">Apakah Anda sudah memiliki empat chart? <span aria-hidden="true">*</span></label><select id="chart" name="chart" defaultValue="" className="h-12 w-full rounded-md border border-input bg-background px-3 text-base focus-visible:ring-2 focus-visible:ring-ring" aria-invalid={Boolean(errors["chart"])} aria-describedby={errors["chart"] ? "chart-error" : undefined}><option value="" disabled>Pilih jawaban</option><option>Sudah lengkap</option><option>Sebagian</option><option>Belum</option></select>{errors["chart"] && <p id="chart-error" className="mt-1.5 text-sm text-destructive">{errors["chart"]}</p>}</div>
+      <div><div className="flex items-start gap-3"><Checkbox id="consent" checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-1 size-5" aria-invalid={Boolean(errors["consent"])} /><label htmlFor="consent" className="text-sm leading-relaxed">Saya setuju untuk dihubungi terkait informasi pilot ketika pengumpulan data nyata telah diaktifkan.</label></div>{errors["consent"] && <p className="mt-1.5 text-sm text-destructive">{errors["consent"]}</p>}</div>
       <Button type="submit" size="lg" className="h-12 w-full">Coba Form Minat <ArrowRight /></Button>
       {done && <div role="status" className="rounded-xl border border-primary/30 bg-secondary p-4 text-sm font-semibold"><CheckCircle2 className="mr-2 inline size-4" /> Simulasi selesai. Data belum dikirim atau disimpan.</div>}
       <p className="text-xs leading-relaxed text-muted-foreground">Form ini untuk menyatakan minat. Jadwal, ketentuan, dan akses pilot akan diinformasikan terpisah setelah integrasi resmi tersedia.</p>
